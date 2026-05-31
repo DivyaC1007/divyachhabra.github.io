@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya Chhabra | Data & Business Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810; --bg2: #0d0d1a; --gold: #c9a84c; --gold-light: #e8c97a;
+    --white: #f0ede6; --muted: #6b6b80; --card: #111120; --border: rgba(201,168,76,0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--white); font-family: 'DM Mono', monospace; font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: 0.4; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 4rem; border-bottom: 1px solid var(--border); background: rgba(8,8,16,0.85); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 4rem 4rem; position: relative; overflow: hidden; }
+  .hero-grid-line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .hero-grid-line:nth-child(1) { left: 25%; } .hero-grid-line:nth-child(2) { left: 50%; } .hero-grid-line:nth-child(3) { left: 75%; }
+  .hero-bg-text { position: absolute; right: -2rem; top: 50%; transform: translateY(-50%); font-family: 'Cormorant Garamond', serif; font-size: 22vw; font-weight: 300; color: rgba(201,168,76,0.04); line-height: 1; user-select: none; }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-tag { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300; line-height: 1.0; color: var(--white); opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-role { margin-top: 1.5rem; font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-desc { margin-top: 1.8rem; font-size: 0.85rem; color: rgba(240,237,230,0.6); max-width: 480px; line-height: 1.9; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+  .hero-cta { margin-top: 3rem; display: flex; gap: 1.2rem; opacity: 0; animation: fadeUp 0.8s 1s forwards; }
+  .btn-primary { padding: 0.85rem 2.2rem; background: var(--gold); color: var(--bg); text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { padding: 0.85rem 2.2rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none; font-family: 'Syne', sans-serif; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .stats-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 4rem; background: var(--bg2); }
+  .stat-item { padding: 2.5rem 2rem; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 0.5rem; }
+  section { padding: 7rem 4rem; position: relative; }
+  .section-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--gold); letter-spacing: 0.1em; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; color: var(--white); font-style: italic; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .about-text p { color: rgba(240,237,230,0.65); font-size: 0.85rem; line-height: 2; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--gold); font-weight: 500; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .skill-tag { padding: 0.6rem 1rem; border: 1px solid var(--border); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: all 0.3s; cursor: default; }
+  .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 3rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-period { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .exp-company { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .exp-role { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--white); margin-bottom: 1rem; line-height: 1.2; }
+  .exp-points { list-style: none; }
+  .exp-points li { font-size: 0.82rem; color: rgba(240,237,230,0.6); line-height: 1.8; margin-bottom: 0.5rem; padding-left: 1.2rem; position: relative; }
+  .exp-points li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; }
+  .exp-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .exp-tag { padding: 0.25rem 0.7rem; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+  .consulting-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 1rem; background: rgba(201,168,76,0.1); border: 1px solid var(--gold); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); padding: 2rem; transition: all 0.4s; position: relative; overflow: hidden; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .project-icon { font-size: 1.5rem; margin-bottom: 1.2rem; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+  .project-desc { font-size: 0.78rem; color: rgba(240,237,230,0.5); line-height: 1.8; margin-bottom: 1.2rem; }
+  .project-result { font-size: 0.72rem; color: var(--gold); }
+  .global-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .global-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .global-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; font-style: italic; color: var(--white); margin-bottom: 1.5rem; }
+  .global-text p { color: rgba(240,237,230,0.55); font-size: 0.82rem; line-height: 2; margin-bottom: 1rem; }
+  .location-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  .location-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.5rem; border: 1px solid var(--border); font-size: 0.78rem; color: rgba(240,237,230,0.6); }
+  .location-flag { font-size: 1.2rem; }
+  .location-role { color: var(--gold); font-size: 0.68rem; display: block; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.1rem; }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .cert-card { border: 1px solid var(--border); padding: 1.5rem 2rem; display: flex; gap: 1.5rem; align-items: center; transition: border-color 0.3s; }
+  .cert-card:hover { border-color: var(--gold); }
+  .cert-year { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: rgba(201,168,76,0.3); font-weight: 300; min-width: 60px; }
+  .cert-name { font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.3rem; }
+  .cert-issuer { font-size: 0.68rem; color: var(--muted); }
+  .contact-section { text-align: center; }
+  .contact-big { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 300; font-style: italic; color: var(--white); margin-bottom: 2rem; line-height: 1.1; }
+  .contact-big span { color: var(--gold); }
+  .contact-links { display: flex; justify-content: center; gap: 3rem; margin-top: 3rem; }
+  .contact-link { color: var(--muted); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .contact-link:hover { color: var(--gold); }
+  .contact-link span { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-style: italic; font-weight: 300; }
+  footer { border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">DC</div>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#experience">Experience</a>
+    <a href="#projects">Projects</a><a href="#global">Global</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-grid-line"></div><div class="hero-grid-line"></div><div class="hero-grid-line"></div>
+  <div class="hero-bg-text">DATA</div>
+  <div class="hero-content">
+    <p class="hero-tag">📍 New Delhi, India · Open to Global Opportunities</p>
+    <h1 class="hero-name">Divya<br><em>Chhabra</em></h1>
+    <p class="hero-role">Business & Data Analyst · BI Specialist · Growth Strategist</p>
+    <p class="hero-desc">Turning raw data into decisions that move businesses forward. From Trustpilot New York to leading F&B operations — I bridge strategy, analytics, and growth.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Let's Connect</a>
+      <a href="#experience" class="btn-outline">View My Work</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">45%</div><div class="stat-label">Online Sales Increase</div></div>
+  <div class="stat-item"><div class="stat-num">25%</div><div class="stat-label">PPC Lead Growth</div></div>
+  <div class="stat-item"><div class="stat-num">50%</div><div class="stat-label">Brand Awareness Lift</div></div>
+  <div class="stat-item"><div class="stat-num">9+</div><div class="stat-label">Years of Experience</div></div>
+</div>
+
+<section id="about">
+  <div class="section-header reveal"><span class="section-num">01</span><h2 class="section-title">About Me</h2><div class="section-line"></div></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Business & Data Analyst</strong> with a rare combination of technical depth and commercial leadership. I've run P&L for a global franchise, built marketing analytics at a publicly listed tech company in New York, and driven growth across multiple industries.</p>
+      <p>My edge? I don't just produce dashboards — I connect data to <strong>business outcomes</strong>. Whether it's uncovering why customer acquisition costs are rising or identifying which product lines to double down on, I translate numbers into strategy.</p>
+      <p>Holder of an <strong>MA in Entrepreneurial Management from the University of Chester, UK</strong> and a B.Tech in Computer Science — I sit precisely at the intersection of business and technology.</p>
+      <p>Since late 2024 I have been <strong>independently consulting</strong> for small businesses on analytics, reporting, and data strategy, while deepening expertise in ETL pipelines, Snowflake, and AI-assisted reporting.</p>
+    </div>
+    <div class="reveal">
+      <div class="skills-grid">
+        <div class="skill-tag">Microsoft Power BI</div><div class="skill-tag">SQL / MySQL</div>
+        <div class="skill-tag">Advanced Excel</div><div class="skill-tag">Salesforce CRM</div>
+        <div class="skill-tag">Marketing Analytics</div><div class="skill-tag">Data Visualisation</div>
+        <div class="skill-tag">ETL Pipelines</div><div class="skill-tag">Snowflake</div>
+        <div class="skill-tag">Matillion</div><div class="skill-tag">Google Analytics</div>
+        <div class="skill-tag">PPC / Paid Media</div><div class="skill-tag">Generative AI Tools</div>
+        <div class="skill-tag">A/B Testing</div><div class="skill-tag">Business Strategy</div>
+        <div class="skill-tag">Stakeholder Mgmt</div><div class="skill-tag">HTML / CSS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal"><span class="section-num">02</span><h2 class="section-title">Experience</h2><div class="section-line"></div></div>
+  <div class="exp-list">
+
+    <!-- CONSULTING GAP -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Nov 2024 – Present</div>
+        <div class="exp-company">Independent</div>
+      </div>
+      <div>
+        <div class="consulting-badge">⚡ Current</div>
+        <div class="exp-role">Independent Analytics Consultant</div>
+        <ul class="exp-points">
+          <li>Providing data analysis, Power BI reporting, and digital marketing analytics to small and mid-size businesses on a project basis</li>
+          <li>Deepening technical expertise in Snowflake, Matillion ETL, and AI-assisted reporting workflows using ChatGPT + Power BI</li>
+          <li>Completed Advanced Power BI & AI certification (2024); currently building a structured project portfolio for public showcase on GitHub</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Power BI</span><span class="exp-tag">Snowflake</span><span class="exp-tag">AI Tools</span><span class="exp-tag">Consulting</span></div>
+      </div>
+    </div>
+
+    <!-- CAFFE RITAZZA -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Dec 2022 – Nov 2024</div>
+        <div class="exp-company">Caffe Ritazza</div>
+      </div>
+      <div>
+        <div class="exp-role">Co-Managing Director & Owner</div>
+        <ul class="exp-points">
+          <li>Increased online sales by <strong>45%</strong> through data-driven targeted marketing campaigns, analysing raw delivery data from Zomato & Swiggy using Power BI & Excel</li>
+          <li>Grew brand awareness by <strong>50%</strong> via Instagram, Facebook & Google Ads through strategic, high-quality content marketing</li>
+          <li>Led all business operations end-to-end: product development, marketing, sales, customer service, and team management</li>
+          <li>Conducted deep demographic analysis targeting HNWIs to expand premium customer base and drive loyalty</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">Power BI</span><span class="exp-tag">Excel</span><span class="exp-tag">Digital Marketing</span><span class="exp-tag">P&L Management</span><span class="exp-tag">Data Analysis</span></div>
+      </div>
+    </div>
+
+    <!-- TRUSTPILOT -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Aug 2018 – Aug 2019</div>
+        <div class="exp-company">Trustpilot · New York</div>
+      </div>
+      <div>
+        <div class="exp-role">Marketing Assistant</div>
+        <ul class="exp-points">
+          <li>Supported Global Digital Marketing Manager in increasing PPC leads by <strong>25% YoY</strong> (H1 2019 vs H1 2018)</li>
+          <li>Executed metric tracking and presentation of Email Nurture, direct mail performance and paid webinar analytics via Power BI, Excel & SQL</li>
+          <li>Created and managed Salesforce campaigns; monitored and reported on global marketing costs across all regions</li>
+          <li>Evaluated digital marketing ROI through Bizible attribution reporting; co-authored a partner case study for the company blog</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">SQL</span><span class="exp-tag">Salesforce</span><span class="exp-tag">Bizible</span><span class="exp-tag">Power BI</span><span class="exp-tag">PPC Analytics</span><span class="exp-tag">ABM</span></div>
+      </div>
+    </div>
+
+    <!-- FRENCH AURA -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Apr 2016 – Jun 2017</div>
+        <div class="exp-company">French Aura</div>
+      </div>
+      <div>
+        <div class="exp-role">Business Development Manager & Front-End Developer</div>
+        <ul class="exp-points">
+          <li>Created PowerPoint sales & market analysis presentations for COO and key stakeholders</li>
+          <li>Developed the company's front-end website using HTML & CSS; designed brand identity including logo and product packaging</li>
+          <li>Built Go-to-Market strategies for digital brand awareness; ran customer satisfaction surveys via SurveyMonkey</li>
+        </ul>
+        <div class="exp-tags"><span class="exp-tag">HTML/CSS</span><span class="exp-tag">Market Analysis</span><span class="exp-tag">Brand Strategy</span><span class="exp-tag">GTM</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header reveal"><span class="section-num">03</span><h2 class="section-title">Key Projects</h2><div class="section-line"></div></div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-icon">📊</div>
+      <div class="project-title">Delivery Platform Analytics Dashboard</div>
+      <div class="project-desc">Live Power BI dashboard aggregating Zomato & Swiggy order data to track sales trends, peak hours, customer demographics and campaign ROI in real time.</div>
+      <div class="project-result">↑ 45% online sales over 2 years</div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">📈</div>
+      <div class="project-title">PPC Lead Generation Analysis</div>
+      <div class="project-desc">At Trustpilot, used SQL and Power BI to diagnose underperforming paid channels, informing budget reallocation that drove a 25% YoY increase in qualified leads.</div>
+      <div class="project-result">↑ 25% YoY PPC lead growth</div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">🎯</div>
+      <div class="project-title">HNWI Customer Segmentation</div>
+      <div class="project-desc">Built an Excel-based demographic segmentation model to identify and target high-net-worth individuals, enabling premium positioning and a tiered loyalty programme.</div>
+      <div class="project-result">Expanded premium customer segment</div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">📧</div>
+      <div class="project-title">Global Email Nurture Tracker</div>
+      <div class="project-desc">Designed Power BI dashboards at Trustpilot tracking open rates, CTRs, and funnel conversions across email nurture campaigns spanning 3 international regions.</div>
+      <div class="project-result">Global visibility across 3 regions</div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">🌐</div>
+      <div class="project-title">E-Commerce Brand Launch (French Aura)</div>
+      <div class="project-desc">End-to-end digital GTM for a D2C jewellery brand — brand identity, front-end website, packaging strategy, and marketplace launch on Flipkart & Shopclues.</div>
+      <div class="project-result">Zero-to-live brand build</div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">🤖</div>
+      <div class="project-title">AI-Assisted Reporting Templates</div>
+      <div class="project-desc">Currently building ChatGPT + Power BI workflows that auto-generate executive summaries from raw data exports, cutting manual reporting time significantly. Available on GitHub.</div>
+      <div class="project-result">In Progress · 2025</div>
+    </div>
+  </div>
+</section>
+
+<section id="global" class="global-section">
+  <div class="section-header reveal"><span class="section-num">04</span><h2 class="section-title">Global Mindset</h2><div class="section-line"></div></div>
+  <div class="global-grid">
+    <div class="global-text reveal">
+      <h3>Based in India.<br>Thinking in global terms.</h3>
+      <p>I hold a UK postgraduate degree from the University of Chester and have professional experience working out of Trustpilot's New York office — giving me a multicultural lens that global organisations genuinely value.</p>
+      <p>I am actively seeking roles with international exposure: global conferences, cross-border projects, and senior stakeholder collaboration across geographies. Open to hybrid, travel-based, and globally scoped arrangements based from India.</p>
+    </div>
+    <div class="location-list reveal">
+      <div class="location-item">
+        <span class="location-flag">🇬🇧</span>
+        <div><span>University of Chester, United Kingdom</span><span class="location-role">MA Entrepreneurial Management (Distance) · 2018–2019</span></div>
+      </div>
+      <div class="location-item">
+        <span class="location-flag">🇺🇸</span>
+        <div><span>Trustpilot, New York, USA</span><span class="location-role">Marketing Analytics · On-site · 2018–2019</span></div>
+      </div>
+      <div class="location-item">
+        <span class="location-flag">🇮🇳</span>
+        <div><span>New Delhi / Gurugram, India</span><span class="location-role">Primary Base · Open to Travel & Global Roles</span></div>
+      </div>
+      <div class="location-item" style="border-color: rgba(201,168,76,0.3);">
+        <span class="location-flag">🌏</span>
+        <div><span>Next Chapter</span><span class="location-role">Google · BlackRock · Global Analytics Leadership</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="section-header reveal"><span class="section-num">05</span><h2 class="section-title">Education & Certifications</h2><div class="section-line"></div></div>
+  <div class="cert-grid reveal">
+    <div class="cert-card"><div class="cert-year">MA</div><div><div class="cert-name">Entrepreneurial Management</div><div class="cert-issuer">University of Chester, UK · 2018–2019</div></div></div>
+    <div class="cert-card"><div class="cert-year">B.Tech</div><div><div class="cert-name">Computer Science & Engineering</div><div class="cert-issuer">Jaypee Institute of Information Technology · 2011–2015</div></div></div>
+    <div class="cert-card"><div class="cert-year">2024</div><div><div class="cert-name">Advanced Power BI & PowerPoint using AI</div><div class="cert-issuer">Skill Nation</div></div></div>
+    <div class="cert-card"><div class="cert-year">2024</div><div><div class="cert-name">Microsoft Office Specialist: PowerPoint</div><div class="cert-issuer">Skill Nation</div></div></div>
+    <div class="cert-card"><div class="cert-year">2023</div><div><div class="cert-name">What Is Generative AI?</div><div class="cert-issuer">LinkedIn Learning</div></div></div>
+    <div class="cert-card"><div class="cert-year">2020</div><div><div class="cert-name">Data Analytics & Presentation: The PwC Approach</div><div class="cert-issuer">Coursera · PwC Specialisation</div></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="contact-big reveal">Ready to work on<br><span>something great?</span></div>
+  <p class="reveal" style="color: var(--muted); font-size: 0.82rem; max-width: 420px; margin: 0 auto; line-height: 1.9;">Open to senior analyst, strategy, and data roles at ambitious global companies. Let's talk.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:divyachh1007@gmail.com" class="contact-link"><span>✉</span>divyachh1007@gmail.com</a>
+    <a href="https://linkedin.com/in/divya-chhabra-80799a191" target="_blank" class="contact-link"><span>in</span>LinkedIn Profile</a>
+    <a href="https://github.com/divyachhabra" target="_blank" class="contact-link"><span>⌥</span>GitHub Portfolio</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Divya Chhabra</span>
+  <span>Business & Data Analyst · New Delhi, India</span>
+  <span>Open to Global Opportunities</span>
+</footer>
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
